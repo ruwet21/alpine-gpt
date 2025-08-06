@@ -1,0 +1,340 @@
+Tentu! Berikut adalah **satu halaman landing page modern** dengan tema gelap, **menggunakan Tailwind CSS v4 CDN** dan **Alpine.js** murni.  
+Semua komponen interaktif yang kamu minta sudah disertakan, dengan **komentar** di bagian penting agar mudah dipelajari.
+
+---
+
+```html
+<!DOCTYPE html>
+<html lang="id" x-data="mainApp()" :class="darkMode ? 'dark' : ''" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Startup Modern Landing Page</title>
+  <!-- Tailwind CSS v4 CDN -->
+   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Alpine.js CDN -->
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <!-- Tailwind dark mode config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          backgroundImage: {
+            'gradient-main': 'linear-gradient(90deg, #1e293b 0%, #6366f1 100%)',
+            'gradient-accent': 'linear-gradient(90deg, #6366f1 0%, #a21caf 100%)',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-main dark:bg-gradient-to-br dark:from-gray-900 dark:to-indigo-900 min-h-screen font-sans text-gray-100 transition-colors duration-300">
+
+<!-- Navbar -->
+<nav class="w-full fixed top-0 left-0 z-30 bg-gradient-to-r from-gray-900/90 to-indigo-900/90 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 font-bold text-xl text-indigo-400">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+          <path d="M8 12l2 2 4-4" stroke="currentColor" stroke-width="2" fill="none"/>
+        </svg>
+        StartupX
+      </a>
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#features" class="hover:text-indigo-300 transition">Fitur</a>
+        <a href="#faq" class="hover:text-indigo-300 transition">FAQ</a>
+        <!-- Dropdown -->
+        <div x-data="{ open: false }" class="relative">
+          <button @click="open = !open" @click.away="open = false" class="flex items-center gap-1 hover:text-indigo-300 transition">
+            Lainnya
+            <svg :class="{'rotate-180': open}" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div x-show="open" x-transition class="absolute right-0 mt-2 w-40 bg-gray-800 rounded shadow-lg py-2 z-20">
+            <a href="#tab" class="block px-4 py-2 hover:bg-indigo-600">Tab Konten</a>
+            <a href="#login" @click.prevent="$dispatch('open-modal')" class="block px-4 py-2 hover:bg-indigo-600">Login</a>
+          </div>
+        </div>
+        <!-- Dark/Light Toggle -->
+        <button @click="toggleDark()" class="ml-4 p-2 rounded hover:bg-gray-700 transition" :aria-label="darkMode ? 'Light mode' : 'Dark mode'">
+          <template x-if="darkMode">
+            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 01.993.883L11 3v1a1 1 0 01-1.993.117L9 4V3a1 1 0 011-1zm4.22 2.03a1 1 0 011.32-.083l.094.083 0 0a1 1 0 01.083 1.32l-.083.094-.707.707a1 1 0 01-1.497-1.32l.083-.094.707-.707zm4.28 5.47a1 1 0 01.117 1.993L18 10h-1a1 1 0 01-.117-1.993L17 8h1zm-2.03 4.22a1 1 0 01.083 1.32l-.083.094-.707.707a1 1 0 01-1.497-1.32l.083-.094.707-.707a1 1 0 011.32-.083zm-5.47 4.28a1 1 0 01.993.883L11 18v1a1 1 0 01-1.993.117L9 19v-1a1 1 0 011-1zm-4.22-2.03a1 1 0 01-1.32.083l-.094-.083-.707-.707a1 1 0 011.32-1.497l.094.083.707.707a1 1 0 01.083 1.32zm-4.28-5.47A1 1 0 012 10H1a1 1 0 01-.117-1.993L1 8h1a1 1 0 01.117 1.993L2 10zm2.03-4.22a1 1 0 01-.083-1.32l.083-.094.707-.707a1 1 0 011.497 1.32l-.083.094-.707.707a1 1 0 01-1.32.083zM10 6a4 4 0 100 8 4 4 0 000-8z"/></svg>
+          </template>
+          <template x-if="!darkMode">
+            <svg class="w-5 h-5 text-gray-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+          </template>
+        </button>
+        <!-- Modal Button -->
+        <button @click="$dispatch('open-modal')" class="ml-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 rounded text-white font-semibold transition">Login</button>
+      </div>
+      <!-- Mobile Hamburger -->
+      <div class="md:hidden flex items-center">
+        <button @click="mobileMenu = !mobileMenu" class="p-2 rounded hover:bg-gray-700 transition">
+          <svg x-show="!mobileMenu" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg x-show="mobileMenu" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu (Accordion) -->
+    <div x-show="mobileMenu" x-transition class="md:hidden mt-2 pb-4">
+      <a href="#features" class="block px-4 py-2 hover:bg-indigo-600 rounded">Fitur</a>
+      <a href="#faq" class="block px-4 py-2 hover:bg-indigo-600 rounded">FAQ</a>
+      <!-- Dropdown Accordion -->
+      <div x-data="{ open: false }">
+        <button @click="open = !open" class="flex items-center w-full px-4 py-2 hover:bg-indigo-600 rounded">
+          Lainnya
+          <svg :class="{'rotate-180': open}" class="w-4 h-4 ml-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div x-show="open" x-transition>
+          <a href="#tab" class="block px-8 py-2 hover:bg-indigo-700 rounded">Tab Konten</a>
+          <a href="#login" @click.prevent="$dispatch('open-modal')" class="block px-8 py-2 hover:bg-indigo-700 rounded">Login</a>
+        </div>
+      </div>
+      <!-- Dark/Light Toggle -->
+      <button @click="toggleDark()" class="mt-2 ml-4 p-2 rounded hover:bg-gray-700 transition" :aria-label="darkMode ? 'Light mode' : 'Dark mode'">
+        <template x-if="darkMode">
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 01.993.883L11 3v1a1 1 0 01-1.993.117L9 4V3a1 1 0 011-1zm4.22 2.03a1 1 0 011.32-.083l.094.083 0 0a1 1 0 01.083 1.32l-.083.094-.707.707a1 1 0 01-1.497-1.32l.083-.094.707-.707zm4.28 5.47a1 1 0 01.117 1.993L18 10h-1a1 1 0 01-.117-1.993L17 8h1zm-2.03 4.22a1 1 0 01.083 1.32l-.083.094-.707.707a1 1 0 01-1.497-1.32l.083-.094.707-.707a1 1 0 011.32-.083zm-5.47 4.28a1 1 0 01.993.883L11 18v1a1 1 0 01-1.993.117L9 19v-1a1 1 0 011-1zm-4.22-2.03a1 1 0 01-1.32.083l-.094-.083-.707-.707a1 1 0 011.32-1.497l.094.083.707.707a1 1 0 01.083 1.32zm-4.28-5.47A1 1 0 012 10H1a1 1 0 01-.117-1.993L1 8h1a1 1 0 01.117 1.993L2 10zm2.03-4.22a1 1 0 01-.083-1.32l.083-.094.707-.707a1 1 0 011.497 1.32l-.083.094-.707.707a1 1 0 01-1.32.083zM10 6a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </template>
+        <template x-if="!darkMode">
+          <svg class="w-5 h-5 text-gray-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+        </template>
+      </button>
+      <!-- Modal Button -->
+      <button @click="$dispatch('open-modal')" class="mt-2 ml-4 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 rounded text-white font-semibold transition">Login</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="pt-24 pb-16 md:pt-32 md:pb-24 text-center">
+  <div class="max-w-3xl mx-auto px-4">
+    <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-400 via-fuchsia-500 to-indigo-600 bg-clip-text text-transparent mb-4">
+      Solusi Digital Modern untuk Startup Masa Kini 🚀
+    </h1>
+    <p class="text-lg md:text-xl text-gray-300 mb-8">
+      Bangun bisnis Anda dengan platform all-in-one yang powerful, aman, dan mudah digunakan.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <button @click="$dispatch('show-toast', {message: 'Selamat datang di StartupX!'})" class="px-6 py-3 bg-gradient-to-r from-indigo-500 to-fuchsia-600 hover:from-fuchsia-600 hover:to-indigo-500 rounded-lg font-semibold shadow-lg transition">
+        Coba Gratis
+      </button>
+      <button @click="$dispatch('open-modal')" class="px-6 py-3 border border-indigo-400 hover:bg-indigo-700 rounded-lg font-semibold transition">
+        Login
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="max-w-6xl mx-auto px-4 py-12">
+  <h2 class="text-2xl md:text-3xl font-bold text-center mb-10 bg-gradient-to-r from-indigo-400 to-fuchsia-500 bg-clip-text text-transparent">
+    Fitur Unggulan
+  </h2>
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="bg-gray-800/80 dark:bg-gray-900/80 rounded-xl p-6 shadow-lg hover:scale-105 transition-transform">
+      <div class="w-12 h-12 flex items-center justify-center bg-gradient-to-br from-indigo-500 to-fuchsia-500 rounded-full mb-4">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M12 4v16m8-8H4" stroke-width="2"/>
+        </svg>
+      </div>
+      <h3 class="font-semibold text-lg mb-2">Integrasi Mudah</h3>
+      <p class="text-gray-400">Integrasi API dan tools populer hanya dengan beberapa klik.</p>
+    </div>
+    <div class="bg-gray-800/80 dark:bg-gray-900/80 rounded-xl p-6 shadow-lg hover:scale-105 transition-transform">
+      <div class="w-12 h-12 flex items-center justify-center bg-gradient-to-br from-fuchsia-500 to-indigo-500 rounded-full mb-4">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" stroke-width="2"/>
+          <path d="M8 12l2 2 4-4" stroke-width="2"/>
+        </svg>
+      </div>
+      <h3 class="font-semibold text-lg mb-2">Keamanan Tinggi</h3>
+      <p class="text-gray-400">Data Anda terenkripsi dan terlindungi dengan standar industri.</p>
+    </div>
+    <div class="bg-gray-800/80 dark:bg-gray-900/80 rounded-xl p-6 shadow-lg hover:scale-105 transition-transform">
+      <div class="w-12 h-12 flex items-center justify-center bg-gradient-to-br from-indigo-500 to-fuchsia-500 rounded-full mb-4">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M3 12h18M12 3v18" stroke-width="2"/>
+        </svg>
+      </div>
+      <h3 class="font-semibold text-lg mb-2">Support 24/7</h3>
+      <p class="text-gray-400">Tim kami siap membantu Anda kapan saja, di mana saja.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Tab Switcher Section -->
+<section id="tab" class="max-w-4xl mx-auto px-4 py-12">
+  <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 bg-gradient-to-r from-indigo-400 to-fuchsia-500 bg-clip-text text-transparent">
+    Kenali Lebih Dalam
+  </h2>
+  <!-- Tab Switcher -->
+  <div x-data="{ tab: 1 }" class="bg-gray-800/80 dark:bg-gray-900/80 rounded-xl p-6 shadow-lg">
+    <div class="flex justify-center gap-4 mb-6">
+      <button @click="tab = 1" :class="tab === 1 ? 'bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white' : 'bg-gray-700 text-gray-300'" class="px-5 py-2 rounded-lg font-semibold transition">Platform</button>
+      <button @click="tab = 2" :class="tab === 2 ? 'bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white' : 'bg-gray-700 text-gray-300'" class="px-5 py-2 rounded-lg font-semibold transition">Keamanan</button>
+      <button @click="tab = 3" :class="tab === 3 ? 'bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white' : 'bg-gray-700 text-gray-300'" class="px-5 py-2 rounded-lg font-semibold transition">Dukungan</button>
+    </div>
+    <div>
+      <div x-show="tab === 1" x-transition>
+        <h3 class="font-bold text-lg mb-2">Platform Fleksibel</h3>
+        <p class="text-gray-400">Akses dashboard, analitik, dan automasi dalam satu tempat. Cocok untuk tim kecil maupun besar.</p>
+      </div>
+      <div x-show="tab === 2" x-transition>
+        <h3 class="font-bold text-lg mb-2">Keamanan Berlapis</h3>
+        <p class="text-gray-400">Sistem autentikasi multi-faktor, enkripsi data, dan monitoring real-time untuk menjaga data Anda.</p>
+      </div>
+      <div x-show="tab === 3" x-transition>
+        <h3 class="font-bold text-lg mb-2">Dukungan Pelanggan</h3>
+        <p class="text-gray-400">Live chat, email, dan dokumentasi lengkap untuk membantu Anda setiap saat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Accordion Section -->
+<section id="faq" class="max-w-3xl mx-auto px-4 py-12">
+  <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 bg-gradient-to-r from-indigo-400 to-fuchsia-500 bg-clip-text text-transparent">
+    Pertanyaan Umum
+  </h2>
+  <div class="space-y-4">
+    <!-- FAQ Item 1 -->
+    <div x-data="{ open: false }" class="bg-gray-800/80 dark:bg-gray-900/80 rounded-lg shadow">
+      <button @click="open = !open" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold focus:outline-none">
+        Apakah StartupX gratis?
+        <svg :class="{'rotate-180': open}" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div x-show="open" x-transition class="px-6 pb-4 text-gray-400">
+        Ya, Anda bisa mencoba StartupX secara gratis selama 14 hari tanpa kartu kredit.
+      </div>
+    </div>
+    <!-- FAQ Item 2 -->
+    <div x-data="{ open: false }" class="bg-gray-800/80 dark:bg-gray-900/80 rounded-lg shadow">
+      <button @click="open = !open" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold focus:outline-none">
+        Bagaimana keamanan data saya?
+        <svg :class="{'rotate-180': open}" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div x-show="open" x-transition class="px-6 pb-4 text-gray-400">
+        Data Anda dienkripsi dan hanya dapat diakses oleh Anda. Kami juga menerapkan audit keamanan rutin.
+      </div>
+    </div>
+    <!-- FAQ Item 3 -->
+    <div x-data="{ open: false }" class="bg-gray-800/80 dark:bg-gray-900/80 rounded-lg shadow">
+      <button @click="open = !open" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold focus:outline-none">
+        Apakah ada dukungan pelanggan?
+        <svg :class="{'rotate-180': open}" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div x-show="open" x-transition class="px-6 pb-4 text-gray-400">
+        Tentu! Tim support kami siap membantu Anda 24/7 melalui live chat dan email.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal (Login) -->
+<div
+  x-data="{ open: false }"
+  x-on:open-modal.window="open = true"
+  x-on:keydown.escape.window="open = false"
+  x-show="open"
+  x-transition
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/60"
+  style="display: none;"
+  aria-modal="true"
+  role="dialog"
+>
+  <!-- Modal Content -->
+  <div @click.away="open = false" class="bg-gray-900 dark:bg-gray-800 rounded-xl shadow-lg p-8 w-full max-w-md mx-4 relative">
+    <button @click="open = false" class="absolute top-3 right-3 text-gray-400 hover:text-indigo-400">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    <h3 class="text-xl font-bold mb-4 text-indigo-400">Login ke StartupX</h3>
+    <form @submit.prevent="open = false; $dispatch('show-toast', {message: 'Login berhasil!'})">
+      <input type="email" required placeholder="Email" class="w-full mb-3 px-4 py-2 rounded bg-gray-800 border border-gray-700 focus:border-indigo-500 focus:outline-none text-gray-100"/>
+      <input type="password" required placeholder="Password" class="w-full mb-5 px-4 py-2 rounded bg-gray-800 border border-gray-700 focus:border-indigo-500 focus:outline-none text-gray-100"/>
+      <button type="submit" class="w-full py-2 bg-gradient-to-r from-indigo-500 to-fuchsia-500 hover:from-fuchsia-600 hover:to-indigo-500 rounded font-semibold text-white transition">
+        Login
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div
+  x-data="{ show: false, message: '' }"
+  x-on:show-toast.window="message = $event.detail.message; show = true; setTimeout(() => show = false, 2500)"
+  x-show="show"
+  x-transition
+  class="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white px-6 py-3 rounded-lg shadow-lg font-semibold"
+  style="display: none;"
+>
+  <span x-text="message"></span>
+</div>
+
+<!-- Footer -->
+<footer class="mt-16 py-8 text-center text-gray-400 text-sm">
+  &copy; 2024 StartupX. Dibuat dengan <span class="text-fuchsia-400">❤</span> dan Tailwind CSS v4 + Alpine.js.
+</footer>
+
+<!-- Alpine.js Root Data & Methods -->
+<script>
+  function mainApp() {
+    return {
+      // State untuk dark mode
+      darkMode: window.matchMedia('(prefers-color-scheme: dark)').matches,
+      // State untuk mobile menu
+      mobileMenu: false,
+      // Toggle dark mode
+      toggleDark() {
+        this.darkMode = !this.darkMode;
+        // Simpan preferensi ke localStorage
+        localStorage.setItem('darkMode', this.darkMode);
+      },
+      // Inisialisasi preferensi dark mode dari localStorage
+      init() {
+        const saved = localStorage.getItem('darkMode');
+        if (saved !== null) this.darkMode = saved === 'true';
+      }
+    }
+  }
+</script>
+</body>
+</html>
+```
+
+---
+
+**Penjelasan singkat:**
+- **Navbar**: Dropdown di desktop & accordion di mobile, dengan dark mode toggle.
+- **Modal**: Login, bisa dibuka dari navbar/menu.
+- **Accordion FAQ**: Interaktif, bisa buka/tutup tiap pertanyaan.
+- **Tab Switcher**: Konten bisa diganti tanpa reload.
+- **Toast**: Muncul otomatis setelah klik tombol (misal "Coba Gratis" atau login).
+- **Dark/Light Mode**: Toggle, simpan preferensi di localStorage.
+- **Desain**: Gradasi warna, modern, full responsif, dan hanya pakai Alpine.js standar.
+
+**Semua kode sudah diberi komentar di bagian penting** agar mudah dipelajari pemula.  
+Silakan copy-paste dan kembangkan sesuai kebutuhan! 🚀
